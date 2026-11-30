@@ -13,9 +13,9 @@ from unittest.mock import patch
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import build_sorted_masterchem as builder
-from download_toxcast import fingerprint
-from import_toxcast import SUMMARY_FIELDS
+import scripts.build_sorted_masterchem as builder
+from scripts.download_toxcast import fingerprint
+from scripts.import_toxcast import SUMMARY_FIELDS
 
 
 MASTER_FIELDS = (

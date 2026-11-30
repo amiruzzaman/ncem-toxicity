@@ -7,9 +7,9 @@ This import adds EPA's August 2025 invitrodb v4.3 processed release to the revie
 Use Python 3.11 or newer with `openpyxl==3.1.5` (`python3 -m pip install -r requirements/toxcast.txt`). Allow roughly 25 GB of free space for the archived inputs, a new snapshot, and temporary staging; a simultaneous verification rebuild needs additional space. Run these commands from the repository root. On Windows, use `py -3` if you use the Python launcher.
 
 ```bash
-python3 download_toxcast.py --source-dir sources/toxcast/invitrodb_v4_3
-python3 import_toxcast.py --base-snapshot tox21_dsstox_complete --key-review tox21_key_review --source-dir sources/toxcast/invitrodb_v4_3 --output tox21_dsstox_toxcast_v4_3
-python3 verify_toxcast.py --snapshot tox21_dsstox_toxcast_v4_3 --reviewed-master tox21_key_review/master_chemicals_reviewed.csv --report reports/toxcast/validation-recheck.json
+python3 scripts/download_toxcast.py --source-dir sources/toxcast/invitrodb_v4_3
+python3 scripts/import_toxcast.py --base-snapshot tox21_dsstox_complete --key-review tox21_key_review --source-dir sources/toxcast/invitrodb_v4_3 --output tox21_dsstox_toxcast_v4_3
+python3 scripts/verify_toxcast.py --snapshot tox21_dsstox_toxcast_v4_3 --reviewed-master tox21_key_review/master_chemicals_reviewed.csv --report reports/toxcast/validation-recheck.json
 python3 -m unittest -v tests.test_import_toxcast
 ```
 
@@ -66,7 +66,7 @@ Source: [EPA ToxCast downloads](https://www.epa.gov/comptox-tools/exploring-toxc
 
 ## Repository and Git policy
 
-Keep CLI scripts and `toxcast_sources.json` at the repository root so existing commands and historical input paths remain valid. Tests live in `tests/`; the ToxCast dependency pin is `requirements/toxcast.txt`. The README documents the original pilot, and `CHANGELOG.md` records subsequent work.
+CLI scripts live in `scripts/`, while `toxcast_sources.json` stays at the repository root so historical input paths remain valid. Tests live in `tests/`; the ToxCast dependency pin is `requirements/toxcast.txt`. The README documents the original pilot, and `CHANGELOG.md` records subsequent work.
 
 Commit code, tests, dependency pins, the source lock, this guide, the changelog, and the curated `reports/toxcast/validation.json` certificate. The small existing `tox21.csv` and `tox21_summary.txt` remain tracked reference files. Do not commit downloaded releases, generated snapshots, temporary indexes, local meeting/coverage/trace report copies, or legacy exports.
 

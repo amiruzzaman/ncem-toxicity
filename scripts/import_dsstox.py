@@ -1,7 +1,7 @@
 """Build a new chemical master snapshot from a full DSSTox CCD export.
 
 From the repo root, run:
-    python3 import_dsstox.py tox21_initial DSSToxCCDdump.csv tox21_dsstox_complete
+    python3 scripts/import_dsstox.py tox21_initial DSSToxCCDdump.csv tox21_dsstox_complete
 """
 import argparse
 import csv

@@ -3,19 +3,23 @@
 # Dev notes
 # Requires Python 3.11+ and a generated three-source snapshot.
 # From the repository root, copy the command after the # and use an unused output path.
-# python3 build_sorted_masterchem.py --snapshot tox21_dsstox_toxcast_v4_3 --output SortedMasterChem.csv
+# python3 scripts/build_sorted_masterchem.py --snapshot tox21_dsstox_toxcast_v4_3 --output SortedMasterChem.csv
 
 import argparse
 import csv
 import json
+import sys
 from collections import defaultdict
 from functools import cache
 from itertools import zip_longest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from download_toxcast import fingerprint
-from import_toxcast import SUMMARY_FIELDS, activity_status, csv_rows, identifier
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.download_toxcast import fingerprint
+from scripts.import_toxcast import SUMMARY_FIELDS, activity_status, csv_rows, identifier
 
 TOX21_ASSAYS = (
     "NR-AR", "NR-AR-LBD", "NR-AhR", "NR-Aromatase", "NR-ER", "NR-ER-LBD",

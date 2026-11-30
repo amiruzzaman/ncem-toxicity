@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import sqlite3
+import sys
 import zipfile
 from collections import Counter
 from collections import defaultdict
@@ -17,7 +18,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import NAMESPACE_URL, uuid5
 
-from download_toxcast import DEFAULT_LOCK, RELEASE, fingerprint, load_lock, verify
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.download_toxcast import DEFAULT_LOCK, RELEASE, fingerprint, load_lock, verify
 
 POLICY_VERSION = 1
 MISSING = {"", "NA", "N/A", "#N/A", "NAN", "NULL", "NONE"}

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 RELEASE = "invitrodb_v4.3"
-DEFAULT_LOCK = Path(__file__).with_name("toxcast_sources.json")
+DEFAULT_LOCK = Path(__file__).resolve().parents[1] / "toxcast_sources.json"
 
 
 def fingerprint(path):

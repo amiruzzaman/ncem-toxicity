@@ -1,6 +1,6 @@
 """Audit a DSSTox key-review queue and write a separate reviewed master.
 
-Usage: python3 review_dsstox_keys.py tox21_dsstox_complete tox21_key_review
+Usage: python3 scripts/review_dsstox_keys.py tox21_dsstox_complete tox21_key_review
 Source CSVs are read only. Keys are derived only from original, explicit SMILES.
 
 """
@@ -9,6 +9,7 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,7 +17,10 @@ from tempfile import TemporaryDirectory
 from rdkit import Chem, rdBase
 from rdkit.Chem import rdinchi, rdMolDescriptors
 
-from import_dsstox import KEY_FORMAT, SOURCE_FIELDS, clean, fingerprint
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.import_dsstox import KEY_FORMAT, SOURCE_FIELDS, clean, fingerprint
 
 POLICY_VERSION = 1
 INPUTS = (

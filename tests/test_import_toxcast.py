@@ -19,9 +19,9 @@ from xml.sax.saxutils import escape
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from download_toxcast import download, fingerprint
-from import_toxcast import Importer, activity_status, cytotox_value_status, init_db, potency_unit, run, workbook_tables
-from verify_toxcast import validate
+from scripts.download_toxcast import download, fingerprint
+from scripts.import_toxcast import Importer, activity_status, cytotox_value_status, init_db, potency_unit, run, workbook_tables
+from scripts.verify_toxcast import validate
 
 
 def write_csv(path, fields, rows):
@@ -144,7 +144,7 @@ class DownloadTests(unittest.TestCase):
         item={"filename":"x.dat","url":"https://example.test/x","size":len(data),"sha256":hashlib.sha256(data).hexdigest()}
         replies=[self.Response(data[:3]),self.Response(data[3:],206,{"Content-Range":f"bytes 3-{len(data)-1}/{len(data)}"})]
         with tempfile.TemporaryDirectory() as temp:
-            with patch("urllib.request.urlopen",side_effect=replies),patch("download_toxcast.time.sleep"):
+            with patch("urllib.request.urlopen",side_effect=replies),patch("scripts.download_toxcast.time.sleep"):
                 download(item,Path(temp),attempts=2)
             self.assertEqual((Path(temp)/"x.dat").read_bytes(),data)
 
@@ -256,7 +256,7 @@ class EndToEndTests(unittest.TestCase):
             self.assertTrue(validate(p/"output",review/"master_chemicals_reviewed.csv")["native_processing_ids_reconciled"])
 
     def test_input_changed_during_import_not_published(self):
-        import import_toxcast
+        import scripts.import_toxcast as import_toxcast
         with tempfile.TemporaryDirectory() as temp:
             p=Path(temp);base,review,source,lock=self.fixture(p)
             original=import_toxcast.import_sources
@@ -264,7 +264,7 @@ class EndToEndTests(unittest.TestCase):
                 inventory=original(*args)
                 (base/"tox21_observations.csv").write_text("changed during import")
                 return inventory
-            with patch("import_toxcast.import_sources",side_effect=change):
+            with patch("scripts.import_toxcast.import_sources",side_effect=change):
                 with self.assertRaises(ValueError):run(base,review,source,p/"output",lock)
             self.assertFalse((p/"output").exists())
 

@@ -2,10 +2,10 @@
 Summarize Tox21 labels without changing input.
 Prints the report to standard output.
 use this in cmdln: 
-python3 summary_tox21.py tox21.csv
+python3 scripts/summary_tox21.py tox21.csv
 ||
 if you desire a report:
-python3 summary_tox21.py tox21.csv > tox21_summary.txt
+python3 scripts/summary_tox21.py tox21.csv > tox21_summary.txt
 """
 
 import argparse

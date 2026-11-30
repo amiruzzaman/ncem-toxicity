@@ -3,11 +3,15 @@ import argparse
 import csv
 import json
 import platform
+import sys
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from download_toxcast import fingerprint
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.download_toxcast import fingerprint
 
 
 def rows(path):
@@ -138,10 +142,20 @@ if __name__=="__main__":
             if fingerprint(args.compare / name.replace("\\", "/")) != digest:
                 raise ValueError(f"Rerun differs: {name}")
         result["full_rerun_byte_identical"]=True
+
     result["release"]=json.loads((args.snapshot/"toxcast_import.json").read_text())["release"]
+    
     result["python_version"]=platform.python_version()
-    result["implementation_sha256"]={name:fingerprint(Path(__file__).with_name(name)) for name in (
-        "download_toxcast.py","import_toxcast.py","verify_toxcast.py","toxcast_sources.json")}
+    
+    script_dir = Path(__file__).resolve().parent
+    repo_root = script_dir.parent
+    result["implementation_sha256"] = {
+        **{
+            name: fingerprint(script_dir / name)
+            for name in ("download_toxcast.py", "import_toxcast.py", "verify_toxcast.py")
+        },
+        "toxcast_sources.json": fingerprint(repo_root / "toxcast_sources.json"),
+    }
     if args.report:
         report=args.report.resolve()
         if report.is_relative_to(args.snapshot.resolve()) or (args.compare and report.is_relative_to(args.compare.resolve())):

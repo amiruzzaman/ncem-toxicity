@@ -1,11 +1,15 @@
 """Header validation and label preservation for the Tox21 builder."""
 
 import csv
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from BuiltMasterTox21 import ENDPOINTS, build
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.build_master_tox21 import ENDPOINTS, build
 
 
 class HeaderTests(unittest.TestCase):
