@@ -1,6 +1,18 @@
 # ncem-toxicity
 
-This project combines Tox21 assay results, EPA DSSTox chemical identities, and EPA ToxCast bioactivity data in traceable CSV files. ChEMBL ingestion, TOXRIC integration, and DAG-based agentic retrieval remain future work.
+This project combines Tox21 assay results, EPA DSSTox chemical identities, and EPA ToxCast bioactivity data in traceable CSV files. It implements a five-rank toxicity DAG schema, a graph builder with a NetworkX loader, and an independent verifier. ChEMBL ingestion, TOXRIC integration, and the agentic retrieval engine remain future work.
+
+## Build and verify the toxicity graph
+
+Run these commands with the published three-source snapshot and an unused output directory. If `dag_v1` already exists, run only the verification command.
+
+```sh
+.venv/bin/python -m pip install -r requirements/dag.txt
+.venv/bin/python scripts/build_dag.py --snapshot tox21_dsstox_toxcast_v4_3 --output dag_v1
+.venv/bin/python scripts/verify_dag.py --dag dag_v1 --snapshot tox21_dsstox_toxcast_v4_3
+```
+
+The verified graph links 12,348 chemicals to assay evidence. The guide explains the five ranks, the evidence store, and traversal in both directions. [DAG schema guide](docs/dag-schema.md) · [Validation certificate](reports/dag/validation.json)
 
 ## What is in MasterChemCSV?
 

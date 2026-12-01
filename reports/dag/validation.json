@@ -1,0 +1,83 @@
+{
+  "benchmark_trace_verified": true,
+  "compact_dag_topology_verified": true,
+  "csv_schema_and_order_verified": true,
+  "evidence_and_counts_reconciled": true,
+  "filtered_build": false,
+  "full_rerun_csv_byte_identical": true,
+  "implementation_sha256": {
+    "build_dag.py": "b3bc87b9f0587043cba0af8e3fc4bf53cb38fb9536bb6714c5ad2fea180f0f48",
+    "tox21_target_map.json": "659b4c2d09b0ed875f3fcaea97eee077c1d56af08167b3c5c0709cb0c5b3d9d6",
+    "verify_dag.py": "066f287643986aab6716a11a9233f968ffb333c6836be6551a427b6f8d7da69f"
+  },
+  "independent_dag_metrics": {
+    "active_chemical_reachability": {
+      "rank_2": 9360,
+      "rank_3": 8865,
+      "rank_4": 5989,
+      "rank_5": 5704
+    },
+    "active_edges_with_molar_um_potency": 259000,
+    "active_edges_with_non_molar_potency": 776,
+    "active_edges_without_numeric_potency": 25852,
+    "distinct_results": 4138927,
+    "edges": 2856598,
+    "edges_by_category": {
+      "annotation": 1876,
+      "experimental": 2854722
+    },
+    "edges_by_consensus_status": {
+      "active": 285628,
+      "conflict": 38961,
+      "inactive": 2530133
+    },
+    "edges_by_type": {
+      "LINKED_TO_OUTCOME": 370,
+      "TARGETS": 1236,
+      "TESTED_IN": 2854722,
+      "TRIGGERS_KEY_EVENT": 270
+    },
+    "evidence_by_dataset": {
+      "Tox21": 77946,
+      "ToxCast": 4060981
+    },
+    "evidence_by_screen": {
+      "mc": 3527285,
+      "sc": 533696,
+      "tox21": 77946
+    },
+    "evidence_by_status": {
+      "active": 392549,
+      "inactive": 3020241,
+      "negative_direction": 700445,
+      "unfit": 25692
+    },
+    "evidence_rows": 4138927,
+    "nodes": 14675,
+    "nodes_by_rank": {
+      "1": 12348,
+      "2": 1676,
+      "3": 575,
+      "4": 39,
+      "5": 37
+    },
+    "nodes_by_type": {
+      "AssayEndpoint": 1676,
+      "Chemical": 12348,
+      "KeyEvent": 39,
+      "MolecularTarget": 575,
+      "ToxicityOutcome": 37
+    },
+    "tested_chemical_reachability": {
+      "rank_2": 12348,
+      "rank_3": 12204,
+      "rank_4": 11383,
+      "rank_5": 9529
+    }
+  },
+  "manifest_hashes_verified": true,
+  "networkx_version": "3.5",
+  "python_version": "3.11.15",
+  "release": "invitrodb_v4.3",
+  "snapshot_metrics_verified": true
+}

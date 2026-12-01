@@ -24,12 +24,14 @@ htmlcov/
 /tox21_dsstox_complete/
 /tox21_key_review*/
 /tox21_dsstox_toxcast_*/
+/dag_*/
 /SortedMasterChem.csv
 
 # Temporary importer staging
 /.dsstox-*/
 /.key-review-*/
 /.toxcast-*/
+/.dag-*/
 /.xlsx-*/
 
 # Obsolete local exports
@@ -44,3 +46,6 @@ htmlcov/
 !/reports/toxcast/
 /reports/toxcast/*
 !/reports/toxcast/validation.json
+!/reports/dag/
+/reports/dag/*
+!/reports/dag/validation.json

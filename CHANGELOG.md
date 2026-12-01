@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-11-30
+
+- Added the five-rank toxicity DAG with 14,675 nodes and 2,856,598 directed edges. The independent verifier checked that the graph is acyclic and reconciled 4,138,927 SQLite evidence rows.
+- Counted 285,628 active, 2,530,133 inactive, and 38,961 conflict experimental edges. Source annotations add 1,876 edges. [DAG schema guide](docs/dag-schema.md)
+- Verified byte-identical graph CSVs and manifests across two full builds. All 20 tests in the DAG and sorted-export suites passed. [Validation certificate](reports/dag/validation.json)
+- Moved the pipeline CLI tools into the `scripts/` package and updated their imports. ChEMBL ingestion, TOXRIC integration, and the agentic retrieval engine remain future work.
+
 ## 2026-11-06
 
 - Added the pinned EPA ToxCast v4.3 downloader, streaming CSV/Excel importer, and independent snapshot verifier. Downloads resume safely; verified snapshots publish atomically.

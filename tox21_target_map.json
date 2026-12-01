@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "mapping_source": "curated_tox21_doc",
+  "endpoints": [
+    {
+      "tox21_endpoint": "NR-AR",
+      "assay_node_id": "tox21:assay:NR-AR",
+      "target_node_id": "ncbigene:367",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "AR",
+      "official_full_name": "androgen receptor",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "NR-AR-LBD",
+      "assay_node_id": "tox21:assay:NR-AR-LBD",
+      "target_node_id": "ncbigene:367",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "AR",
+      "official_full_name": "androgen receptor",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "NR-AhR",
+      "assay_node_id": "tox21:assay:NR-AhR",
+      "target_node_id": "ncbigene:196",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "AHR",
+      "official_full_name": "aryl hydrocarbon receptor",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "NR-Aromatase",
+      "assay_node_id": "tox21:assay:NR-Aromatase",
+      "target_node_id": "ncbigene:1588",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "CYP19A1",
+      "official_full_name": "cytochrome P450 family 19 subfamily A member 1",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "NR-ER",
+      "assay_node_id": "tox21:assay:NR-ER",
+      "target_node_id": "ncbigene:2099",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "ESR1",
+      "official_full_name": "estrogen receptor 1",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "NR-ER-LBD",
+      "assay_node_id": "tox21:assay:NR-ER-LBD",
+      "target_node_id": "ncbigene:2099",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "ESR1",
+      "official_full_name": "estrogen receptor 1",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "NR-PPAR-gamma",
+      "assay_node_id": "tox21:assay:NR-PPAR-gamma",
+      "target_node_id": "ncbigene:5468",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "PPARG",
+      "official_full_name": "peroxisome proliferator activated receptor gamma",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "SR-ARE",
+      "assay_node_id": "tox21:assay:SR-ARE",
+      "target_node_id": "ncbigene:4780",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "NFE2L2",
+      "official_full_name": "NFE2 like bZIP transcription factor 2",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "SR-ATAD5",
+      "assay_node_id": "tox21:assay:SR-ATAD5",
+      "target_node_id": "ncbigene:79915",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "ATAD5",
+      "official_full_name": "ATPase family AAA domain containing 5",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "SR-HSE",
+      "assay_node_id": "tox21:assay:SR-HSE",
+      "target_node_id": "ncbigene:3297",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "HSF1",
+      "official_full_name": "heat shock transcription factor 1",
+      "ncbi_taxon_id": "9606"
+    },
+    {
+      "tox21_endpoint": "SR-MMP",
+      "assay_node_id": "tox21:assay:SR-MMP",
+      "target_node_id": "aopwiki:ke:1771",
+      "target_node_type": "KeyEvent",
+      "target_rank": 4,
+      "edge_type": "TRIGGERS_KEY_EVENT",
+      "official_symbol": "",
+      "official_full_name": "Mitochondrial membrane potential disruption / cytotoxicity",
+      "ncbi_taxon_id": ""
+    },
+    {
+      "tox21_endpoint": "SR-p53",
+      "assay_node_id": "tox21:assay:SR-p53",
+      "target_node_id": "ncbigene:7157",
+      "target_node_type": "MolecularTarget",
+      "target_rank": 3,
+      "edge_type": "TARGETS",
+      "official_symbol": "TP53",
+      "official_full_name": "tumor protein p53",
+      "ncbi_taxon_id": "9606"
+    }
+  ]
+}
